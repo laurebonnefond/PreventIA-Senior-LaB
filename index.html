@@ -536,7 +536,7 @@ document.addEventListener('keydown', e => {
 // Plus aucun échappement manuel à gérer dans Make.
 const MAKE_URL      = 'https://hook.eu1.make.com/qhvt4lylqgbykqljwd1sdybpdaoapedu';
 const MAKE_TOKEN    = 'previa_text_2026_xxx';   // ← doit correspondre au filtre Make
-const CLAUDE_MODEL  = 'claude-haiku-4-5';
+const CLAUDE_MODEL  = 'claude-haiku-5-5';
 const MAX_TOKENS    = 1000;
 
 async function callClaude(system, messages) {
@@ -559,7 +559,7 @@ async function callClaude(system, messages) {
   const text = await res.text();
   try {
     const d = JSON.parse(text);
-    return d.content?.[0]?.text || d.output || text;
+    return d.content?.find(b => b.type === "text")?.text || d.output || text;
   } catch {
     return text || 'Désolé, une erreur est survenue.';
   }
